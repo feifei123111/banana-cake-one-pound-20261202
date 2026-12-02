@@ -8,13 +8,22 @@ the same text on every run.
 
 import os
 
-ENTRY = """ONE POUND BANANA CAKE
-One pound (454 g) each of plain flour, soft butter, sugar, eggs and very ripe bananas - five pounds of cake. Heat the oven to 350F (175C). Butter and flour a 9-inch round tin.
-Cream the butter and sugar 3 minutes until pale and fluffy. Beat in the eggs one at a time, then the mashed bananas and vanilla. Fold in flour and a teaspoon of baking soda in two goes, until no dry streaks show.
+# The recipe is kept as named sections and joined line by line, so
+# each part can be edited (and length-checked) on its own; the joined
+# text is exactly the entry the scorer reads.
+TITLE = "ONE POUND BANANA CAKE"
+
+INTRO = """One pound (454 g) each of plain flour, soft butter, sugar, eggs and very ripe bananas - five pounds of cake. Heat the oven to 350F (175C). Butter and flour a 9-inch round tin."""
+
+METHOD = """Cream the butter and sugar 3 minutes until pale and fluffy. Beat in the eggs one at a time, then the mashed bananas and vanilla. Fold in flour and a teaspoon of baking soda in two goes, until no dry streaks show.
 Bake 55-60 minutes, until a skewer comes out with moist crumbs and the top springs back. Cool 15 minutes in the tin, then turn out.
-Golden, tender, damp crumb; the kitchen smells of caramelised banana, and banana leads every bite.
-Variations: fold in 100 g dark chocolate chips and cinnamon for a choc-banana loaf; or swap half the butter for sour cream and add brown-sugar streusel.
-Tips: use black-spotted, soft bananas - underripe fruit bakes bland. Do not overmix once the flour is in, or the cake turns tough and tunnels. Cool fully before slicing - a warm cut steams the crumb dry."""
+Golden, tender, damp crumb; the kitchen smells of caramelised banana, and banana leads every bite."""
+
+VARIATIONS = """Variations: fold in 100 g dark chocolate chips and cinnamon for a choc-banana loaf; or swap half the butter for sour cream and add brown-sugar streusel."""
+
+TIPS = """Tips: use black-spotted, soft bananas - underripe fruit bakes bland. Do not overmix once the flour is in, or the cake turns tough and tunnels. Cool fully before slicing - a warm cut steams the crumb dry."""
+
+ENTRY = "\n".join([TITLE, INTRO, METHOD, VARIATIONS, TIPS])
 
 
 def main():
